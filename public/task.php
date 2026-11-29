@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 
@@ -107,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 //head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
@@ -123,7 +125,10 @@ render('head', ['title' => "TeamBoard - Nouvelle tâche", 'description' => "Team
         'showDashboard' => true,
         'showProfile' => true,
         'showAuth' => false,
-        'showLogout' => true
+        'showLogout' => true,
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]);
     ?>
 

@@ -1,11 +1,13 @@
 <?php
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 session_start();
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 // Head : utilisation de la fonction render() afin d'afficher le contenu du fichier head.
@@ -22,7 +24,10 @@ render('head', ['title' => "TeamBoard - Accueil", 'description' => "TeamBoard - 
         'showDashboard' => isset($_SESSION['user_id']),
         'showProfile' => isset($_SESSION['user_id']),
         'showAuth' => !isset($_SESSION['user_id']),
-        'showLogout' => isset($_SESSION['user_id'])
+        'showLogout' => isset($_SESSION['user_id']),
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]);
     ?>
 

@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 
@@ -54,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 //head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
@@ -63,14 +65,17 @@ render('head', ['title' => "TeamBoard - Mon profil", 'description' => "TeamBoard
 
 <body>
     <?php
-        // Header : utilisation de la fonction render() afin d'intégrer le contenu du fichier header.
-        // true ou false définissent si un lien de navigation vers la page XY est affiché sur la page profile.php.
-        render('header', [
+    // Header : utilisation de la fonction render() afin d'intégrer le contenu du fichier header.
+    // true ou false définissent si un lien de navigation vers la page XY est affiché sur la page profile.php.
+    render('header', [
         'showIndex' => true,
         'showDashboard' => true,
         'showProfile' => false,
         'showAuth' => false,
-        'showLogout' => true
+        'showLogout' => true,
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]);
     ?>
 

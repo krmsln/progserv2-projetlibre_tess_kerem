@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
-
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 
@@ -43,7 +44,7 @@ if ($isManager) {
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 //head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
@@ -59,7 +60,10 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
         'showDashboard' => false,
         'showProfile' => true,
         'showAuth' => false,
-        'showLogout' => true
+        'showLogout' => true,
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]);
     ?>
 
