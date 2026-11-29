@@ -1,9 +1,5 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
-// Pour gérer la langue et le cookie.
-require_once __DIR__ . '/../src/i18n/init.php';
-//Pour la réutilisation d'interfaces (fonction render).
-require_once __DIR__ . '/../src/functions.php';
 
 // Seul le manager peut créer une tâche
 SessionManager::requireManager();
@@ -39,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $idStatusType = $_POST['id_status_type'] ?? '';
 
     if (empty($title) || empty($dueDate) || empty($idProject) || empty($idPriorityLevel) || empty($idStatusType)) {
-        $error = $translations['task_content']['required_fields'];
+        $error = "Veuillez remplir tous les champs obligatoires.";
     } else {
         // Vérifier que le projet existe
         $projectExists = $projectManager->getProjectById((int) $idProject) !== null;
@@ -73,13 +69,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$projectExists) {
-            $error = $translations['task_content']['project_not_found'];
+            $error = "Le projet sélectionné n'existe pas.";
         } elseif (!$userValid) {
-            $error = $translations['task_content']['user_not_found'];
+            $error = "L'utilisateur sélectionné n'existe pas.";
         } elseif (!$priorityExists) {
-            $error = $translations['task_content']['priority_not_found'];
+            $error = "La priorité sélectionnée n'existe pas.";
         } elseif (!$statusExists) {
-            $error = $translations['task_content']['status_not_found'];
+            $error = "Le statut sélectionné n'existe pas.";
         } else {
             try {
                 $newTask = new Task(
@@ -98,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     header('Location: dashboard.php');
                     exit;
                 } else {
-                    $error = $translations['task_content']['creation_error'];
+                    $error = "Erreur lors de la création de la tâche.";
                 }
             } catch (Exception $e) {
                 $error = $e->getMessage();
@@ -109,36 +105,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="<?= htmlspecialchars($lang) ?>">
+<html lang="fr">
 
-<?php
-//head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
-render('head', [
-    'title' => $translations['task']['title'],
-    'description' => $translations['task']['description'],
-    'translations' => $translations
-]);
-?>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamBoard - Nouvelle tâche</title>
+</head>
 
 <body>
-    <?php
-    // Header : utilisation de la fonction render() afin d'intégrer le contenu du fichier header.
-    // true ou false définissent si un lien de navigation vers la page XY est affiché sur la page task.php.
-    render('header', [
-        'showIndex' => true,
-        'showDashboard' => true,
-        'showProfile' => true,
-        'showAuth' => false,
-        'showLogout' => true,
-        // Gestion multilingue
-        'lang' => $lang,
-        'translations' => $translations
-    ]);
-    ?>
+    <header>
+        <h1>TeamBoard</h1>
+        <nav>
+            <a href="index.php">Accueil</a> |
+            <a href="dashboard.php">Tableau de bord</a> |
+            <a href="profile.php">Mon profil</a> |
+            <a href="logout.php">Déconnexion</a>
+        </nav>
+    </header>
 
     <main>
         <section>
-            <h2><?= htmlspecialchars($translations['task_content']['create_title']) ?></h2>
+            <h2>Créer une nouvelle tâche</h2>
 
             <?php if (!empty($error)): ?>
                 <p><?= htmlspecialchars($error) ?></p>
@@ -146,26 +134,26 @@ render('head', [
 
             <form method="POST" action="task.php">
                 <div>
-                    <label for="title"><?= htmlspecialchars($translations['task_content']['task_title']) ?></label>
+                    <label for="title">Titre de la tâche :</label>
                     <input type="text" id="title" name="title" required maxlength="150"
                         value="<?= htmlspecialchars($title) ?>">
                 </div>
 
                 <div>
-                    <label for="description"><?= htmlspecialchars($translations['task_content']['description']) ?></label>
+                    <label for="description">Description :</label>
                     <textarea id="description" name="description"><?= htmlspecialchars($description) ?></textarea>
                 </div>
 
                 <div>
-                    <label for="due_date"><?= htmlspecialchars($translations['task_content']['due_date']) ?></label>
+                    <label for="due_date">Date d'échéance :</label>
                     <input type="date" id="due_date" name="due_date" required
                         value="<?= htmlspecialchars($dueDate) ?>">
                 </div>
 
                 <div>
-                    <label for="id_project"><?= htmlspecialchars($translations['task_content']['project']) ?></label>
+                    <label for="id_project">Projet :</label>
                     <select id="id_project" name="id_project" required>
-                        <option value=""><?= htmlspecialchars($translations['task_content']['choose_project']) ?></option>
+                        <option value="">-- Choisir un projet --</option>
                         <?php foreach ($projects as $project): ?>
                             <option value="<?= $project->getId() ?>"
                                 <?= (string) $idProject === (string) $project->getId() ? 'selected' : '' ?>>
@@ -176,9 +164,9 @@ render('head', [
                 </div>
 
                 <div>
-                    <label for="id_user"><?= htmlspecialchars($translations['task_content']['assign_user']) ?></label>
+                    <label for="id_user">Assigner à un utilisateur (optionnel) :</label>
                     <select id="id_user" name="id_user">
-                        <option value=""><?= htmlspecialchars($translations['task_content']['no_user']) ?></option>
+                        <option value="">-- Aucun utilisateur --</option>
                         <?php foreach ($users as $user): ?>
                             <option value="<?= $user->getId() ?>"
                                 <?= (string) $idUser === (string) $user->getId() ? 'selected' : '' ?>>
@@ -189,57 +177,36 @@ render('head', [
                 </div>
 
                 <div>
-                    <label for="id_priority_level"><?= htmlspecialchars($translations['task_content']['priority']) ?></label>
+                    <label for="id_priority_level">Priorité :</label>
                     <select id="id_priority_level" name="id_priority_level" required>
-                        <option value=""><?= htmlspecialchars($translations['task_content']['choose_priority']) ?></option>
+                        <option value="">-- Choisir une priorité --</option>
                         <?php foreach ($priorityLevels as $priority): ?>
                             <option value="<?= $priority['id'] ?>"
                                 <?= (string) $idPriorityLevel === (string) $priority['id'] ? 'selected' : '' ?>>
-
-                                <!-- Traduction des statuts de priorité définis dans la table priority_level de la base de données. -->
-                                <?php
-                                if ($priority['label'] === 'Faible') {
-                                    echo htmlspecialchars($translations['task_values']['low']);
-                                } elseif ($priority['label'] === 'Urgente') {
-                                    echo htmlspecialchars($translations['task_values']['urgent']);
-                                }
-                                ?>
+                                <?= htmlspecialchars($priority['label']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
 
                 <div>
-                    <label for="id_status_type"><?= htmlspecialchars($translations['task_content']['status']) ?></label>
+                    <label for="id_status_type">Statut :</label>
                     <select id="id_status_type" name="id_status_type" required>
-                        <option value=""><?= htmlspecialchars($translations['task_content']['choose_status']) ?></option>
+                        <option value="">-- Choisir un statut --</option>
                         <?php foreach ($statusTypes as $status): ?>
                             <option value="<?= $status['id'] ?>"
                                 <?= (string) $idStatusType === (string) $status['id'] ? 'selected' : '' ?>>
-                                <!-- Traduction des type de status définis dans la table status_types de la base de données. -->
-                                <?php
-                                if ($status['label'] === 'À faire') {
-                                    echo htmlspecialchars($translations['task_values']['todo']);
-                                } elseif ($status['label'] === 'En cours') {
-                                    echo htmlspecialchars($translations['task_values']['in_progress']);
-                                } elseif ($status['label'] === 'Terminé') {
-                                    echo htmlspecialchars($translations['task_values']['completed']);
-                                }
-                                ?>
+                                <?= htmlspecialchars($status['label']) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
                 </div>
 
-                <button type="submit">
-                    <?= htmlspecialchars($translations['task_content']['create_button']) ?>
-                </button>
+                <button type="submit">Créer la tâche</button>
             </form>
 
             <p>
-                <a href="dashboard.php">
-                    <?= htmlspecialchars($translations['task_content']['back_dashboard']) ?>
-                </a>
+                <a href="dashboard.php">Retour au tableau de bord</a>
             </p>
         </section>
     </main>
