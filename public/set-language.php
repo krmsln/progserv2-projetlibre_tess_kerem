@@ -8,6 +8,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Récupérer la langue choisie
     $lang = $_POST['language'] ?? DEFAULT_LANG;
 
+    if (!in_array($lang, ALLOWED_LANGS, true)) {
+        $lang = DEFAULT_LANG;
+    }
+
     // Enregistrer la langue dans un cookie
     // Aide de l'IA pour que le cookie soit accessible sur tout le site
     //Le / (path) indique que le cookie est valable pour l'ensemble du site, 
@@ -23,3 +27,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: index.php');
     exit;
 }
+

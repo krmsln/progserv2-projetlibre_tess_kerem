@@ -62,6 +62,7 @@ render('head', [
     render('header', [
         'showIndex' => true,
         'showDashboard' => false,
+        'showProjects' => true,
         'showProfile' => true,
         'showAuth' => false,
         'showLogout' => true,
@@ -216,7 +217,9 @@ render('head', [
                     <?php foreach ($projects as $project): ?>
 
                         <li>
-                            <?= htmlspecialchars($project['name']) ?>
+                            <a href="project.php?mode=view&id=<?= (int) $project['id'] ?>">
+                                <?= htmlspecialchars($project['name']) ?>
+                            </a>
                         </li>
 
                     <?php endforeach; ?>

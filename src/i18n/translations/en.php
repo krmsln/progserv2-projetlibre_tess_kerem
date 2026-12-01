@@ -8,13 +8,15 @@ return [
     'nav' => [
         'home' => 'Home',
         'dashboard' => 'Dashboard',
+        'projects' => 'Projects',
         'profile' => 'My profile',
         'login' => 'Log in',
         'register' => 'Create an account',
-        'logout' => 'Log out'],
-        
-        'choose_language' => 'Choose language',
-        'change_language' => 'Change language',
+        'logout' => 'Log out'
+    ],
+
+    'choose_language' => 'Choose language',
+    'change_language' => 'Change language',
 
     'footer' => [
         'copyright' => 'A project created as part of the course',
@@ -165,6 +167,28 @@ return [
         'invalid_status' => 'The selected status is invalid.',
         'status_not_found' => 'The selected status does not exist.',
         'creation_error' => 'An error occurred while creating the project.',
+        'list_title' => 'Project list',
+        'edit_title' => 'Edit project',
+        'save_button' => 'Save changes',
+        'view_button' => 'View',
+        'edit_button' => 'Edit',
+        'delete_button' => 'Delete',
+        'delete_confirm' => 'Are you sure you want to delete this project?',
+        'actions' => 'Actions',
+        'creation_date' => 'Creation date:',
+        'no_description' => 'No description.',
+        'tasks_title' => 'Project tasks',
+        'assigned_to' => 'Assigned to',
+        'unassigned' => 'Unassigned',
+        'no_tasks' => 'No tasks associated with this project.',
+        'back_list' => 'Back to project list',
+        'not_found' => 'The requested project does not exist.',
+        'created_success' => 'The project was created successfully.',
+        'updated_success' => 'The project was updated successfully.',
+        'deleted_success' => 'The project was deleted successfully.',
+        'update_error' => 'An error occurred while updating the project.',
+        'delete_error' => 'An error occurred while deleting the project.',
+        'delete_has_tasks' => 'Cannot delete this project because it still contains tasks.',
     ],
 
     'task_content' => [
