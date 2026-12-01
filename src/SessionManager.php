@@ -9,7 +9,7 @@ class SessionManager {
         }
     }
 
-    //aide ia pour la gestion d'id (regeneration de l'id de session pour la protection : id fixe)
+    //Aide de l'IA pour la gestion d'id (regeneration de l'id de session pour la protection : id fixe)
     public static function login(User $user): void {
         self::start();
         session_regenerate_id(true);
@@ -61,7 +61,7 @@ class SessionManager {
         return isset($_SESSION['user_role']) ? (int)$_SESSION['user_role'] : null;
     }
 
-    // aide ia pour la déconnexion de sessions (supression des cookies et session serveur)
+    // Aide de l'IA pour la déconnexion de sessions (supression des cookies et session serveur)
     public static function logout(): void {
         self::start();
         $_SESSION = [];

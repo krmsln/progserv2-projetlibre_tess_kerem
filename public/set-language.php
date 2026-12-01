@@ -10,8 +10,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Enregistrer la langue dans un cookie
     // Aide de l'IA pour que le cookie soit accessible sur tout le site
-    //"/" signifie que le cookie est accessible sur l'ensemble du site web, 
-    //peu importe la page sur laquelle se trouve l'utilisateur.
+    //Le / (path) indique que le cookie est valable pour l'ensemble du site, 
+    //indépendamment de la page ou du dossier dans lequel se trouve l'utilisateur. [Tess]
     setcookie(COOKIE_NAME,$lang,time() + COOKIE_LIFETIME,"/");
 
     // Retourner à la page d'accueil
