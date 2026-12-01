@@ -59,6 +59,9 @@ class DashboardManager implements DashboardManagerInterface {
 
     // Récupère les échéances des 7 prochains jours
     // Aide de l'IA pour la requête SQL permettant récupèrer les échéances des 7 prochains jours
+        //CURDATE() : permet de récupérer la date actuelle.
+        //DATE_ADD() : permet d'ajouter un intervalle de temps à une date, dans mon cas, sept jours à la date actuelle.
+        //BETWEEN : permet de sélectionner les tâches dont la date d'échéance se situe entre deux dates, bornes incluses. [Tess]
     public function getUpcomingTasks(?int $userId = null): array {
         $sql = "SELECT
                     tasks.id,

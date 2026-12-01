@@ -1,5 +1,9 @@
 <?php
-// Le fichier retourne un tableau contenant les traductions
+// Aide de l'IA pour générer les traductions et les paires clé-valeur.
+/* Ce fichier retourne un tableau associatif contenant les traductions,
+organisées par catégories et identifiées par des clés. Ces clés sont
+ensuite utilisées dans les différentes pages publiques de l'application 
+afin d'afficher les textes dans la langue sélectionnée par l'utilisateur.*/
 return [
     'nav' => [
         'home' => 'Home',

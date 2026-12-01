@@ -1,3 +1,4 @@
+-- Aide de l'IA pour ajouter des données de test (prénoms, adresses e-mail, tâches et projets) [Tess]
 
 USE my_database;
 
