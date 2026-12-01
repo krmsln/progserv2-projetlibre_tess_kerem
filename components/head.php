@@ -8,3 +8,4 @@ Block head de la page web -->
     <title><?= htmlspecialchars($title ?? 'TeamBoard') ?></title>
     <meta name="description" content="<?= htmlspecialchars($description ?? $translations['meta']['description']) ?>">
 </head>
+
