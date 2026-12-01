@@ -25,7 +25,7 @@ J'ai revu, compris et validé chaque ligne du code généré pour m'assurer qu'i
 
 
 ### Méthode `getUpcomingTasks()` – dossier `src`, fichier `DashboardManager.php`
-**Auteur :**Tess Triponez
+**Auteur :** Tess Triponez
 
 - J'ai utilisé l'IA pour m'aider à comprendre et à implémenter la requête SQL présente dans la méthode `getUpcomingTasks()`. Cette méthode permet de récupérer les tâches dont la date d'échéance se situe dans les sept prochains jours.
 
