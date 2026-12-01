@@ -6,7 +6,7 @@ require_once __DIR__ . '/../src/i18n/init.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Récupérer la langue choisie
-    $lang = $_POST['language'] ?? DEFAULT_LANG;
+    $lang = $_POST['language'] ?? DEFAULT_LANG;}
 
     // Enregistrer la langue dans un cookie
     // Aide de l'IA pour que le cookie soit accessible sur tout le site
@@ -22,4 +22,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Retourner à la page d'accueil
     header('Location: index.php');
     exit;
-}
+
