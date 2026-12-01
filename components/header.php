@@ -5,6 +5,7 @@ en-tête de la page web-->
 //Valeurs par défaut
 $showIndex = $showIndex ?? false;
 $showDashboard = $showDashboard ?? false;
+$showProjects = $showProjects ?? false;
 $showProfile = $showProfile ?? false;
 $showAuth = $showAuth ?? false;
 $showLogout = $showLogout ?? false;
@@ -23,6 +24,12 @@ $showLogout = $showLogout ?? false;
             </a>
         <?php } ?>
 
+        <?php if ($showProjects == true) { ?>
+            <a href="project.php?mode=list">
+                <?= htmlspecialchars($translations['nav']['projects']) ?>
+            </a>
+        <?php } ?>
+
         <?php if ($showProfile == true) { ?>
             <a href="profile.php">
                 <?= htmlspecialchars($translations['nav']['profile']) ?>
@@ -30,7 +37,7 @@ $showLogout = $showLogout ?? false;
         <?php } ?>
 
         <?php if ($showAuth == true) { ?>
-           <a href="auth.php?mode=login">
+            <a href="auth.php?mode=login">
                 <?= htmlspecialchars($translations['nav']['login']) ?>
             </a>
 
@@ -78,4 +85,3 @@ $showLogout = $showLogout ?? false;
 
     </form>
 </header>
-

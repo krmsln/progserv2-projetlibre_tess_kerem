@@ -26,6 +26,7 @@ render('head', [
     render('header', [
         'showIndex' => false,
         'showDashboard' => isset($_SESSION['user_id']),
+        'showProjects' => isset($_SESSION['user_id']),
         'showProfile' => isset($_SESSION['user_id']),
         'showAuth' => !isset($_SESSION['user_id']),
         'showLogout' => isset($_SESSION['user_id']),
