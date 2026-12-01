@@ -4,13 +4,15 @@ return [
     'nav' => [
         'home' => 'Accueil',
         'dashboard' => 'Tableau de bord',
+        'projects' => 'Projets',
         'profile' => 'Mon profil',
         'login' => 'Se connecter',
         'register' => 'Créer un compte',
-        'logout' => 'Déconnexion',],
+        'logout' => 'Déconnexion',
+    ],
 
-        'choose_language' => 'Choisir la langue',
-        'change_language' => 'Changer la langue',
+    'choose_language' => 'Choisir la langue',
+    'change_language' => 'Changer la langue',
 
     'footer' => [
         'copyright' => 'Un projet réalisé dans le cadre du cours',
@@ -94,8 +96,8 @@ return [
         'already_account' => 'Déjà un compte ?',
         'no_account' => 'Pas encore de compte ?',
         'create_account' => 'Créer un compte',
-    
-        ],
+
+    ],
 
     'dashboard_content' => [
         'greeting' => 'Bonjour',
@@ -162,6 +164,28 @@ return [
         'invalid_status' => 'Le statut sélectionné est invalide.',
         'status_not_found' => "Le statut sélectionné n'existe pas.",
         'creation_error' => 'Erreur lors de la création du projet.',
+        'list_title' => 'Liste des projets',
+        'edit_title' => 'Modifier le projet',
+        'save_button' => 'Enregistrer les modifications',
+        'view_button' => 'Voir',
+        'edit_button' => 'Modifier',
+        'delete_button' => 'Supprimer',
+        'delete_confirm' => 'Voulez-vous vraiment supprimer ce projet ?',
+        'actions' => 'Actions',
+        'creation_date' => 'Date de création :',
+        'no_description' => 'Aucune description.',
+        'tasks_title' => 'Tâches du projet',
+        'assigned_to' => 'Assigné à',
+        'unassigned' => 'Non assigné',
+        'no_tasks' => 'Aucune tâche associée à ce projet.',
+        'back_list' => 'Retour à la liste des projets',
+        'not_found' => "Le projet demandé n'existe pas.",
+        'created_success' => 'Le projet a été créé avec succès.',
+        'updated_success' => 'Le projet a été modifié avec succès.',
+        'deleted_success' => 'Le projet a été supprimé avec succès.',
+        'update_error' => 'Erreur lors de la modification du projet.',
+        'delete_error' => 'Erreur lors de la suppression du projet.',
+        'delete_has_tasks' => 'Impossible de supprimer ce projet car il contient encore des tâches.',
     ],
 
     'task_content' => [
@@ -188,5 +212,5 @@ return [
         'creation_error' => 'Erreur lors de la création de la tâche.',
     ],
 
-    
+
 ];

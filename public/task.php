@@ -127,6 +127,7 @@ render('head', [
     render('header', [
         'showIndex' => true,
         'showDashboard' => true,
+        'showProjects' => true,
         'showProfile' => true,
         'showAuth' => false,
         'showLogout' => true,
