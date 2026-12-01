@@ -57,7 +57,7 @@ Les données n'ont toutefois pas été entièrement générées par l'IA. J'ai �
 ### Fonction `setcookie()` – dossier `public`, fichier `set-language.php`
 **Auteur :** Tess Triponez
 
-J'ai utilisé ChatGPT pour m'aider à rendre le cookie de langue accessible sur l'ensemble des pages du site. Je souhaitais que la langue choisie par l'utilisateur soit conservée lorsqu'il navigue d'une page à une autre.
+J'ai utilisé l'IA pour m'aider à rendre le cookie de langue accessible sur l'ensemble des pages du site. Je souhaitais que la langue choisie par l'utilisateur soit conservée lorsqu'il navigue d'une page à une autre.
 
 Pour résoudre ce problème, ChatGPT m'a expliqué comment utiliser le quatrième paramètre de la fonction `setcookie()`, qui correspond au chemin (`path`) pour lequel le cookie est accessible.
 
