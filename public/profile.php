@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 
@@ -27,13 +29,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $email = trim($_POST['email'] ?? '');
 
     if (empty($name) || empty($email)) {
-        $error = "Tous les champs sont obligatoires.";
+        $error = $translations['profile_content']['required_fields'];
     } elseif (strlen($name) > 20) {
-        $error = "Le nom ne peut pas dépasser 20 caractères.";
+        $error = $translations['profile_content']['name_too_long'];
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $error = "L'adresse e-mail n'est pas valide.";
+        $error = $translations['profile_content']['invalid_email'];
     } elseif ($userManager->emailAlreadyUsed($email, (int) $user->getId())) {
-        $error = "Cette adresse e-mail est déjà associée à un autre compte.";
+        $error = $translations['profile_content']['email_used'];
     } else {
         try {
             // Mise à jour des informations de l'utilisateur
@@ -42,10 +44,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             if ($userManager->updateProfileUser($user)) {
                 $_SESSION['user_name'] = $user->getName();
-                $success = "Votre profil a été modifié avec succès.";
+                $success = $translations['profile_content']['success'];
                 $mode = 'view';
             } else {
-                $error = "Erreur lors de la modification du profil.";
+                $error = $translations['profile_content']['update_error'];
             }
         } catch (Exception $e) {
             $error = $e->getMessage();
@@ -54,23 +56,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 //head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
-render('head', ['title' => "TeamBoard - Mon profil", 'description' => "TeamBoard - Votre application web de gestion de projets - Mon profil"]);
+render('head', [
+    'title' => $translations['profile']['title'],
+    'description' => $translations['profile']['description'],
+    'translations' => $translations
+]);
 ?>
 
 <body>
     <?php
-        // Header : utilisation de la fonction render() afin d'intégrer le contenu du fichier header.
-        // true ou false définissent si un lien de navigation vers la page XY est affiché sur la page profile.php.
-        render('header', [
+    // Header : utilisation de la fonction render() afin d'intégrer le contenu du fichier header.
+    // true ou false définissent si un lien de navigation vers la page XY est affiché sur la page profile.php.
+    render('header', [
         'showIndex' => true,
         'showDashboard' => true,
         'showProfile' => false,
         'showAuth' => false,
-        'showLogout' => true
+        'showLogout' => true,
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]);
     ?>
 
@@ -85,39 +94,53 @@ render('head', ['title' => "TeamBoard - Mon profil", 'description' => "TeamBoard
 
         <?php if ($mode === 'edit'): ?>
             <section>
-                <h2>Modifier mon profil</h2>
+                <h2><?= htmlspecialchars($translations['profile_content']['edit_title']) ?></h2>
 
                 <form method="POST" action="profile.php?mode=edit">
 
                     <div>
-                        <label for="name">Nom :</label>
+                        <label for="name"><?= htmlspecialchars($translations['profile_content']['name']) ?></label>
                         <input type="text" id="name" name="name" required maxlength="100"
                             value="<?= htmlspecialchars($name) ?>">
                     </div>
 
                     <div>
-                        <label for="email">Adresse e-mail :</label>
+                        <label for="email"><?= htmlspecialchars($translations['profile_content']['email']) ?></label>
                         <input type="email" id="email" name="email" required maxlength="255"
                             value="<?= htmlspecialchars($email) ?>">
                     </div>
 
-                    <button type="submit">Enregistrer les modifications</button>
+                    <button type="submit">
+                        <?= htmlspecialchars($translations['profile_content']['save']) ?>
+                    </button>
                 </form>
 
-                <p><a href="profile.php">Annuler</a></p>
+                <p>
+                    <a href="profile.php">
+                        <?= htmlspecialchars($translations['profile_content']['cancel']) ?>
+                    </a>
+                </p>
             </section>
 
         <?php else: ?>
             <section>
-                <h2>Mon profil</h2>
+                <h2><?= htmlspecialchars($translations['profile_content']['my_profile']) ?></h2>
 
                 <div>
-                    <p><strong>Nom :</strong> <?= htmlspecialchars($user->getName()) ?></p>
-                    <p><strong>Adresse e-mail :</strong> <?= htmlspecialchars($user->getEmailAddress()) ?></p>
+                    <p>
+                        <strong><?= htmlspecialchars($translations['profile_content']['name']) ?></strong>
+                        <?= htmlspecialchars($user->getName()) ?>
+                    </p>
+                    <p>
+                        <strong><?= htmlspecialchars($translations['profile_content']['email']) ?></strong>
+                        <?= htmlspecialchars($user->getEmailAddress()) ?>
+                    </p>
                 </div>
 
                 <a href="profile.php?mode=edit">
-                    <button type="button">Modifier mon profil</button>
+                    <button type="button">
+                        <?= htmlspecialchars($translations['profile_content']['edit_profile']) ?>
+                    </button>
                 </a>
             </section>
         <?php endif; ?>

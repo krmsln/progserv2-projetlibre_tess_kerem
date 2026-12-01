@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
-
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 
@@ -43,11 +44,15 @@ if ($isManager) {
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 //head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
-render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "TeamBoard - Votre application web de gestion de projets - Tableau de bord"]);
+render('head', [
+    'title' => $translations['dashboard']['title'],
+    'description' => $translations['dashboard']['description'],
+    'translations' => $translations
+]);
 ?>
 
 <body>
@@ -59,38 +64,44 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
         'showDashboard' => false,
         'showProfile' => true,
         'showAuth' => false,
-        'showLogout' => true
+        'showLogout' => true,
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]);
     ?>
 
     <main>
 
-        <h2>Bonjour <?= htmlspecialchars($userName) ?> !</h2>
+        <h2>
+            <?= htmlspecialchars($translations['dashboard_content']['greeting']) ?>
+            <?= htmlspecialchars($userName) ?> !
+        </h2>
 
         <?php if ($isManager): ?>
 
             <!-- isManager === true => Tableau de bord manager -->
 
             <section>
-                <h2>Vue d'ensemble</h2>
+                <h2><?= htmlspecialchars($translations['dashboard_content']['overview']) ?></h2>
 
                 <p>
-                    <strong>Total des projets :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['total_projects']) ?></strong>
                     <?= $projectCount ?>
                 </p>
 
                 <p>
-                    <strong>Tâches à faire :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['tasks_todo']) ?></strong>
                     <?= $taskCounts['À faire'] ?>
                 </p>
 
                 <p>
-                    <strong>Tâches en cours :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['tasks_in_progress']) ?></strong>
                     <?= $taskCounts['En cours'] ?>
                 </p>
 
                 <p>
-                    <strong>Tâches terminées :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['tasks_completed']) ?></strong>
                     <?= $taskCounts['Terminé'] ?>
                 </p>
             </section>
@@ -100,20 +111,20 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
             <!-- //isManager === false => Tableau de bord collaborateur -->
 
             <section>
-                <h2>Vue d'ensemble</h2>
+                <h2><?= htmlspecialchars($translations['dashboard_content']['overview']) ?></h2>
 
                 <p>
-                    <strong>Tâches à faire :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['tasks_todo']) ?></strong>
                     <?= $taskCounts['À faire'] ?>
                 </p>
 
                 <p>
-                    <strong>Tâches en cours :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['tasks_in_progress']) ?></strong>
                     <?= $taskCounts['En cours'] ?>
                 </p>
 
                 <p>
-                    <strong>Tâches terminées :</strong>
+                    <strong><?= htmlspecialchars($translations['dashboard_content']['tasks_completed']) ?></strong>
                     <?= $taskCounts['Terminé'] ?>
                 </p>
             </section>
@@ -124,18 +135,18 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
         <!-- échéances des 7 prochain jours -->
 
         <section>
-            <h2>Échéances des 7 prochains jours</h2>
+            <h2><?= htmlspecialchars($translations['dashboard_content']['upcoming_deadlines']) ?></h2>
 
             <?php if (count($upcomingTasks) > 0): ?>
 
                 <table>
                     <thead>
                         <tr>
-                            <th>Tâche</th>
-                            <th>Projet</th>
-                            <th>Échéance</th>
-                            <th>Priorité</th>
-                            <th>Statut</th>
+                            <th><?= htmlspecialchars($translations['dashboard_content']['task']) ?></th>
+                            <th><?= htmlspecialchars($translations['dashboard_content']['project']) ?></th>
+                            <th><?= htmlspecialchars($translations['dashboard_content']['deadline']) ?></th>
+                            <th><?= htmlspecialchars($translations['dashboard_content']['priority']) ?></th>
+                            <th><?= htmlspecialchars($translations['dashboard_content']['status']) ?></th>
                         </tr>
                     </thead>
 
@@ -155,12 +166,28 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
                                     <?= htmlspecialchars($task['due_date']) ?>
                                 </td>
 
+                                <!-- Traduction des statuts de priorité définis dans la table priority_levels de la base de données. -->
                                 <td>
-                                    <?= htmlspecialchars($task['priority']) ?>
+                                    <?php
+                                    if ($task['priority'] === 'Faible') {
+                                        echo htmlspecialchars($translations['task_values']['low']);
+                                    } elseif ($task['priority'] === 'Urgente') {
+                                        echo htmlspecialchars($translations['task_values']['urgent']);
+                                    }
+                                    ?>
                                 </td>
 
+                                <!-- Traduction des statuts de priorité définis dans la table status_types de la base de données. -->
                                 <td>
-                                    <?= htmlspecialchars($task['status']) ?>
+                                    <?php
+                                    if ($task['status'] === 'À faire') {
+                                        echo htmlspecialchars($translations['task_values']['todo']);
+                                    } elseif ($task['status'] === 'En cours') {
+                                        echo htmlspecialchars($translations['task_values']['in_progress']);
+                                    } elseif ($task['status'] === 'Terminé') {
+                                        echo htmlspecialchars($translations['task_values']['completed']);
+                                    }
+                                    ?>
                                 </td>
                             </tr>
 
@@ -170,7 +197,9 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
 
             <?php else: ?>
 
-                <p>Aucune échéance prévue dans les 7 prochains jours.</p>
+                <p>
+                    <?= htmlspecialchars($translations['dashboard_content']['no_upcoming_tasks']) ?>
+                </p>
 
             <?php endif; ?>
         </section>
@@ -179,7 +208,7 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
         <!-- Liste des projets -->
 
         <section>
-            <h2>Mes projets</h2>
+            <h2><?= htmlspecialchars($translations['dashboard_content']['my_projects']) ?></h2>
 
             <?php if (count($projects) > 0): ?>
 
@@ -195,7 +224,9 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
 
             <?php else: ?>
 
-                <p>Aucun projet à afficher.</p>
+                <p>
+                    <?= htmlspecialchars($translations['dashboard_content']['no_projects']) ?>
+                </p>
 
             <?php endif; ?>
         </section>
@@ -206,14 +237,18 @@ render('head', ['title' => "TeamBoard - Tableau de bord", 'description' => "Team
         <?php if ($isManager): ?>
 
             <section>
-                <h2>Gestion</h2>
+                <h2><?= htmlspecialchars($translations['dashboard_content']['management']) ?></h2>
 
                 <a href="project.php?mode=create">
-                    <button type="button">Nouveau projet</button>
+                    <button type="button">
+                        <?= htmlspecialchars($translations['dashboard_content']['new_project']) ?>
+                    </button>
                 </a>
 
                 <a href="task.php?mode=create">
-                    <button type="button">Nouvelle tâche</button>
+                    <button type="button">
+                        <?= htmlspecialchars($translations['dashboard_content']['new_task']) ?>
+                    </button>
                 </a>
             </section>
 

@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/../src/autoload.php';
+// Pour gérer la langue et le cookie.
+require_once __DIR__ . '/../src/i18n/init.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';
 
@@ -28,9 +30,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // Validation des données.
     if (empty($name) || empty($idStatusType)) {
-        $error = "Le nom et le statut du projet sont obligatoires.";
+        $error = $translations['project_content']['required_fields'];
     } elseif ($idStatusType === '') {
-        $error = "Le statut sélectionné est invalide.";
+        $error = $translations['project_content']['invalid_status'];
     } else {
 
         // Vérifie que le statut existe dans la base de données
@@ -44,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if (!$statusExists) {
-            $error = "Le statut sélectionné n'existe pas.";
+            $error = $translations['project_content']['status_not_found'];
         } else {
 
             try {
@@ -57,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     header('Location: dashboard.php');
                     exit;
                 } else {
-                    $error = "Erreur lors de la création du projet.";
+                    $error = $translations['project_content']['creation_error'];
                 }
             } catch (Exception $e) {
                 $error = $e->getMessage();
@@ -68,11 +70,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="<?= htmlspecialchars($lang) ?>">
 
 <?php
 //head: utilisation de la fonction render() afin d'afficher le contenue du fichier head
-render('head', ['title' => "TeamBoard - Nouveau projet", 'description' => "TeamBoard - Votre application web de gestion de projets - Nouveau projet"]);
+render('head', [
+    'title' => $translations['project']['title'],
+    'description' => $translations['project']['description'],
+    'translations' => $translations
+]);
 ?>
 
 <body>
@@ -84,13 +90,16 @@ render('head', ['title' => "TeamBoard - Nouveau projet", 'description' => "TeamB
         'showDashboard' => true,
         'showProfile' => true,
         'showAuth' => false,
-        'showLogout' => true
+        'showLogout' => true,
+        // Gestion multilingue
+        'lang' => $lang,
+        'translations' => $translations
     ]); ?>
 
     <main>
 
         <section>
-            <h2>Créer un nouveau projet</h2>
+            <h2><?= htmlspecialchars($translations['project_content']['create_title']) ?></h2>
 
             <?php if (!empty($error)): ?>
                 <p><?= htmlspecialchars($error) ?></p>
@@ -99,33 +108,41 @@ render('head', ['title' => "TeamBoard - Nouveau projet", 'description' => "TeamB
             <form method="POST" action="project.php">
 
                 <div>
-                    <label for="name">Nom du projet :</label>
+                    <label for="name"><?= htmlspecialchars($translations['project_content']['project_name']) ?></label>
 
                     <input
                         type="text" id="name" name="name" required maxlength="100" value="<?= htmlspecialchars($name) ?>">
                 </div>
 
                 <div>
-                    <label for="description">Description :</label>
+                    <label for="description"><?= htmlspecialchars($translations['project_content']['description']) ?></label>
 
                     <textarea
                         id="description" name="description"><?= htmlspecialchars($description) ?></textarea>
                 </div>
 
                 <div>
-                    <label for="id_status_type">Statut :</label>
+                    <label for="id_status_type"><?= htmlspecialchars($translations['project_content']['status']) ?></label>
 
                     <select id="id_status_type" name="id_status_type" required>
 
-                        <option value="">-- Choisir un statut --</option>
+                        <option value=""><?= htmlspecialchars($translations['project_content']['choose_status']) ?></option>
 
                         <?php foreach ($statusTypes as $status): ?>
 
                             <option
                                 value="<?= $status['id'] ?>"
                                 <?= (string) $idStatusType === (string) $status['id'] ? 'selected' : '' ?>>
-
-                                <?= htmlspecialchars($status['label']) ?>
+                                <!-- Traduction des type de status définis dans la table status_types de la base de données. -->
+                                <?php
+                                if ($status['label'] === 'À faire') {
+                                    echo htmlspecialchars($translations['task_values']['todo']);
+                                } elseif ($status['label'] === 'En cours') {
+                                    echo htmlspecialchars($translations['task_values']['in_progress']);
+                                } elseif ($status['label'] === 'Terminé') {
+                                    echo htmlspecialchars($translations['task_values']['completed']);
+                                }
+                                ?>
 
                             </option>
 
@@ -134,12 +151,16 @@ render('head', ['title' => "TeamBoard - Nouveau projet", 'description' => "TeamB
                     </select>
                 </div>
 
-                <button type="submit">Créer le projet</button>
+                <button type="submit">
+                    <?= htmlspecialchars($translations['project_content']['create_button']) ?>
+                </button>
 
             </form>
 
             <p>
-                <a href="dashboard.php">Retour au tableau de bord</a>
+                <a href="dashboard.php">
+                    <?= htmlspecialchars($translations['project_content']['back_dashboard']) ?>
+                </a>
             </p>
 
         </section>
