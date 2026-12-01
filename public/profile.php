@@ -100,7 +100,7 @@ render('head', [
 
                     <div>
                         <label for="name"><?= htmlspecialchars($translations['profile_content']['name']) ?></label>
-                        <input type="text" id="name" name="name" required maxlength="100"
+                        <input type="text" id="name" name="name" required maxlength="20"
                             value="<?= htmlspecialchars($name) ?>">
                     </div>
 
