@@ -102,6 +102,29 @@ L'intégration des paires clé-valeur des tableaux de traduction dans les diffé
 
 
 
+### Sécurisation du système multilingue et du cookie de langue – dossiers `public/set-language.php` et `src/i18n/`
+
+**Auteur :** Ton prénom et nom
+
+**Aide demandée à l'IA :**
+
+Revue de sécurité du mécanisme de changement de langue et de création du cookie `lang`.
+
+**Éléments retenus et intégrés :**
+
+- Ajout des options `'httponly' => true` (empêche l'accès au cookie depuis JavaScript pour limiter l'impact d'une faille XSS) et `'samesite' => 'Lax'` (protège contre les requêtes intersites de type CSRF) dans `setcookie()`, selon la syntaxe officielle introduite en PHP 7.3.
+- Mise en place d'une liste blanche stricte (`ALLOWED_LANGS = ['fr', 'en']`) pour valider la langue avant tout `require` (prévention des failles d'inclusion de fichier local / LFI) et avant l'écriture dans le cookie.
+
+**Vérification :**
+
+Compréhension de chaque paramètre via la documentation PHP (`setcookie`) et tests manuels en local (modification du cookie dans les outils développeur, bascule FR/EN et accès direct en `GET` à `set-language.php`).
+
+
+---
+
+
+
+
 ### Correction orthographique et grammaticale
 
 **Auteurs :** Tess Triponez
