@@ -54,19 +54,6 @@ Les données n'ont toutefois pas été entièrement générées par l'IA. J'ai �
 
 
 
-### Compréhension du code lors des Pull Requests
-**Auteur :** Tess Triponez
-
-Lors des différentes Pull Requests, j'ai utilisé l'IA pour m'aider à comprendre la logique du code développé par mon collègue.
-
-Pour cela, je lui ai posé des questions sur les thèmes, les méthodes et les concepts de programmation que je ne comprenais pas ou que je souhaitais approfondir.
-
-J'ai utilisé l'IA comme un outil d'accompagnement afin de mieux comprendre les choix d'implémentation de mon collègue, la logique du code et son fonctionnement. Cela m'a également permis d'améliorer mes connaissances en programmation.
-
----
-
-
-
 ### Fonction `setcookie()` – dossier `public`, fichier `set-language.php`
 **Auteur :** Tess Triponez
 
@@ -102,7 +89,7 @@ La traduction des composants présents dans les fichiers `footer.php`, `head.php
 
 **Utilisation de l'intelligence artificielle :**
 
-J'ai utilisé l'IA pour générer les textes de traduction des pages publiques de l'application, présents dans les fichiers `fr.php` et `en.php`.
+J'ai utilisé l'IA pour générer les textes de traduction des pages publiques de l'application, présents dans les fichiers `fr.php` et `en.php` ainsi que les paires clé-valeur des tableaux de traduction.
 
 L'intégration des paires clé-valeur des tableaux de traduction dans les différentes pages publiques a ensuite été effectuée manuellement par nos soins.
 
