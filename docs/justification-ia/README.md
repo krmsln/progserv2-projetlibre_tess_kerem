@@ -104,7 +104,7 @@ L'intégration des paires clé-valeur des tableaux de traduction dans les diffé
 
 ### Sécurisation du système multilingue et du cookie de langue – dossiers `public/set-language.php` et `src/i18n/`
 
-**Auteur :** Ton prénom et nom
+**Auteur :** Kerem Saylan
 
 **Aide demandée à l'IA :**
 
