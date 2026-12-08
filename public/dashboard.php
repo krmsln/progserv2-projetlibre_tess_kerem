@@ -63,6 +63,7 @@ render('head', [
         'showIndex' => true,
         'showDashboard' => false,
         'showProjects' => true,
+        'showTasks' => true,
         'showProfile' => true,
         'showAuth' => false,
         'showLogout' => true,
@@ -156,7 +157,9 @@ render('head', [
 
                             <tr>
                                 <td>
-                                    <?= htmlspecialchars($task['title']) ?>
+                                    <a href="task.php?mode=view&id=<?= (int) $task['id'] ?>">
+                                        <?= htmlspecialchars($task['title']) ?>
+                                    </a>
                                 </td>
 
                                 <td>

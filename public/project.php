@@ -247,6 +247,7 @@ render('head', [
         'showIndex' => true,
         'showDashboard' => true,
         'showProjects' => ($mode !== 'list'),
+        'showTasks' => true,
         'showProfile' => true,
         'showAuth' => false,
         'showLogout' => true,
@@ -383,7 +384,10 @@ render('head', [
                                     : $translations['project_content']['unassigned'];
                                 ?>
                                 <tr>
-                                    <td><?= htmlspecialchars($task->getTitle()) ?></td>
+                                    <td><a href="task.php?mode=view&id=<?= (int) $task->getId() ?>">
+                                            <?= htmlspecialchars($task->getTitle()) ?>
+                                        </a>
+                                    </td>
                                     <td><?= htmlspecialchars($assignedUserName) ?></td>
                                     <td><?= htmlspecialchars($task->getDueDate()) ?></td>
                                     <td><?= htmlspecialchars($priorityTranslations[$taskPriorityLabel] ?? $taskPriorityLabel) ?></td>
