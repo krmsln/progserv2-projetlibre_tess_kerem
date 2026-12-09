@@ -279,6 +279,7 @@ if ($mode === 'list') {
 <!DOCTYPE html>
 <html lang="<?= htmlspecialchars($lang) ?>">
 
+<!-- head: utilisation de la fonction render() afin d'afficher le contenue du fichier head -->
 <?php
 render('head', [
     'title' => $translations['task']['title'],
@@ -289,6 +290,8 @@ render('head', [
 
 <body>
     <?php
+    // Header : utilisation de la fonction render() afin d'intégrer le contenu du fichier header.
+    // true ou false définissent si un lien de navigation vers la page XY est affiché sur la page task.php.
     render('header', [
         'showIndex' => true,
         'showDashboard' => true,
@@ -297,6 +300,7 @@ render('head', [
         'showProfile' => true,
         'showAuth' => false,
         'showLogout' => true,
+        // Gestion multilingue
         'lang' => $lang,
         'translations' => $translations
     ]);
@@ -492,8 +496,7 @@ render('head', [
                             <button type="button"><?= htmlspecialchars($translations['task_content']['edit_button']) ?></button>
                         </a>
 
-                        <form method="POST" action="task.php?mode=list" style="display:inline;"
-                            onsubmit="return confirm(<?= htmlspecialchars(json_encode($translations['task_content']['delete_confirm']), ENT_QUOTES, 'UTF-8') ?>);">
+                        <form method="POST" action="task.php?mode=list" style="display:inline;">
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="id" value="<?= (int) $task->getId() ?>">
                             <button type="submit"><?= htmlspecialchars($translations['task_content']['delete_button']) ?></button>
@@ -544,12 +547,41 @@ render('head', [
                         <tbody>
                             <?php foreach ($tasks as $t): ?>
                                 <?php
-                                $tProjectName = $projectsById[$t->getIdProject()] ?? '';
-                                $tAssignedName = $t->getIdUser() !== null
-                                    ? ($usersById[$t->getIdUser()] ?? $translations['task_content']['unassigned'])
-                                    : $translations['task_content']['unassigned'];
-                                $tPriorityLabel = $prioritiesById[$t->getIdPriorityLevel()] ?? '';
-                                $tStatusLabel = $statusesById[$t->getIdStatusType()] ?? '';
+                                // Récupérer le nom du projet
+                                $projectId = $t->getIdProject();
+
+                                if (isset($projectsById[$projectId])) {
+                                    $tProjectName = $projectsById[$projectId];
+                                } else {
+                                    $tProjectName = '';
+                                }
+
+                                // Récupérer le nom de l'utilisateur
+                                $userId = $t->getIdUser();
+
+                                if ($userId !== null && isset($usersById[$userId])) {
+                                    $tAssignedName = $usersById[$userId];
+                                } else {
+                                    $tAssignedName = $translations['task_content']['unassigned'];
+                                }
+
+                                // Récupérer la priorité
+                                $priorityId = $t->getIdPriorityLevel();
+
+                                if (isset($prioritiesById[$priorityId])) {
+                                    $tPriorityLabel = $prioritiesById[$priorityId];
+                                } else {
+                                    $tPriorityLabel = '';
+                                }
+
+                                // Récupérer le statut
+                                $statusId = $t->getIdStatusType();
+
+                                if (isset($statusesById[$statusId])) {
+                                    $tStatusLabel = $statusesById[$statusId];
+                                } else {
+                                    $tStatusLabel = '';
+                                }
                                 ?>
                                 <tr>
                                     <td>
@@ -599,8 +631,7 @@ render('head', [
                                                 <?= htmlspecialchars($translations['task_content']['edit_button']) ?>
                                             </a>
                                             |
-                                            <form method="POST" action="task.php?mode=list" style="display:inline;"
-                                                onsubmit="return confirm(<?= htmlspecialchars(json_encode($translations['task_content']['delete_confirm']), ENT_QUOTES, 'UTF-8') ?>);">
+                                            <form method="POST" action="task.php?mode=list" style="display:inline;">
                                                 <input type="hidden" name="action" value="delete">
                                                 <input type="hidden" name="id" value="<?= (int) $t->getId() ?>">
                                                 <button type="submit"><?= htmlspecialchars($translations['task_content']['delete_button']) ?></button>
