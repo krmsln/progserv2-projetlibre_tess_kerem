@@ -6,6 +6,7 @@ en-tête de la page web-->
 $showIndex = $showIndex ?? false;
 $showDashboard = $showDashboard ?? false;
 $showProjects = $showProjects ?? false;
+$showTasks = $showTasks ?? false;
 $showProfile = $showProfile ?? false;
 $showAuth = $showAuth ?? false;
 $showLogout = $showLogout ?? false;
@@ -27,6 +28,12 @@ $showLogout = $showLogout ?? false;
         <?php if ($showProjects == true) { ?>
             <a href="project.php?mode=list">
                 <?= htmlspecialchars($translations['nav']['projects']) ?>
+            </a>
+        <?php } ?>
+
+        <?php if ($showTasks == true) { ?>
+            <a href="task.php?mode=list">
+                <?= htmlspecialchars($translations['nav']['tasks']) ?>
             </a>
         <?php } ?>
 

@@ -74,6 +74,7 @@ render('head', [
     render('header', [
         'showIndex' => true,
         'showDashboard' => true,
+        'showTasks' => true,
         'showProfile' => false,
         'showAuth' => false,
         'showLogout' => true,
