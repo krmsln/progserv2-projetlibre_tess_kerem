@@ -1,6 +1,7 @@
 <?php
 namespace Managers;
 
+use PDO;
 use Models\Task;
 use Core\Database;
 use Interfaces\TaskManagerInterface;

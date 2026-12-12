@@ -1,6 +1,7 @@
 <?php
 namespace Managers;
 
+use PDO;
 use Core\Database;
 use Interfaces\DashboardManagerInterface;
 

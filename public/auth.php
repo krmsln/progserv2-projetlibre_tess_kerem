@@ -1,4 +1,8 @@
 <?php
+use Core\Database;
+use Managers\UserManager;
+use Models\User;
+
 require_once __DIR__ . '/../src/autoload.php';
 //Pour la réutilisation d'interfaces (fonction render).
 require_once __DIR__ . '/../src/functions.php';

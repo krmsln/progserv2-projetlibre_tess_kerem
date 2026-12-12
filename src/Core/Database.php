@@ -1,8 +1,12 @@
 <?php
 namespace Core;
+//Classe PDO native à PHP
+use PDO;
+//Classe native Exception à PHP
+use Exception;
 
 class Database {
-    const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../config/database.ini';
+    const DATABASE_CONFIGURATION_FILE = __DIR__ . '/../../config/database.ini';
 
     private PDO $pdo;
 

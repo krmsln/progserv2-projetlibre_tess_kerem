@@ -1,6 +1,7 @@
 <?php
 namespace Managers;
 
+use PDO;
 use Models\User;
 use Core\Database;
 use Interfaces\UserManagerInterface;

@@ -1,6 +1,8 @@
 <?php
 namespace Models;
 
+use Exception;
+
 class User {
     private ?int $id;
     private string $name;

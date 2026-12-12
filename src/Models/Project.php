@@ -1,6 +1,8 @@
 <?php
 namespace Models;
 
+use Exception;
+
 class Project {
     private ?int $id;
     private string $name;

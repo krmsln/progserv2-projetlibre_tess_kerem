@@ -1,6 +1,7 @@
 <?php
 namespace Managers;
 
+use PDO;
 use Models\Project;
 use Core\Database;
 use Interfaces\ProjectManagerInterface;
