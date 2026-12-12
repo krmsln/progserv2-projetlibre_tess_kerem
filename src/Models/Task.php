@@ -1,4 +1,6 @@
 <?php
+namespace Models;
+
 class Task {
     private ?int $id;
     private string $title;

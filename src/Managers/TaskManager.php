@@ -1,4 +1,10 @@
 <?php
+namespace Managers;
+
+use Models\Task;
+use Core\Database;
+use Interfaces\TaskManagerInterface;
+
 //Gérer les tâches dans la base de données.
 class TaskManager implements TaskManagerInterface {
     private PDO $pdo;

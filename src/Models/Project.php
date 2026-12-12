@@ -1,4 +1,6 @@
 <?php
+namespace Models;
+
 class Project {
     private ?int $id;
     private string $name;

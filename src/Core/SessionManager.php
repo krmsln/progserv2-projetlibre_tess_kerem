@@ -1,4 +1,8 @@
 <?php
+namespace Core;
+
+use Models\User;
+
 class SessionManager {
     public const ROLE_MANAGER = 1;
     public const ROLE_COLLABORATOR = 2;

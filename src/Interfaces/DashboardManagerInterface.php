@@ -1,4 +1,6 @@
 <?php
+namespace Interfaces;
+
 interface DashboardManagerInterface {
     public function getTaskCounts(?int $userId = null): array;
     public function getProjectCount(): int;
