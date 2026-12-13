@@ -1,10 +1,12 @@
 <?php
+
 use Core\Database;
 use Core\SessionManager;
 use Managers\ProjectManager;
 use Managers\TaskManager;
 use Managers\UserManager;
 use Models\Task;
+use Managers\MailManager;
 
 require_once __DIR__ . '/../src/autoload.php';
 // Pour gérer la langue et le cookie.
@@ -19,6 +21,7 @@ $db = new Database();
 $taskManager = new TaskManager($db);
 $projectManager = new ProjectManager($db);
 $userManager = new UserManager($db);
+$mailManager = new MailManager();
 
 $userId = SessionManager::getUserId();
 $isManager = (SessionManager::getUserRole() == SessionManager::ROLE_MANAGER);
@@ -31,9 +34,13 @@ foreach ($projects as $proj) {
 }
 
 $users = $userManager->getUsers();
+
 $usersById = [];
+$usersObjectsById = [];
+
 foreach ($users as $usr) {
     $usersById[(int) $usr->getId()] = $usr->getName();
+    $usersObjectsById[(int) $usr->getId()] = $usr;
 }
 
 $statusTypes = $taskManager->getStatusTypes();
@@ -201,14 +208,74 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 (int) $idStatusType,
                                 (int) $idPriorityLevel
                             );
-
+                            //===========================================================================
+                            //IA --> a relire
+                            //===========================================================================
                             if ($taskManager->addTask($newTask)) {
+
+                                // Envoie un e-mail uniquement si un collaborateur est assigné.
+                                if ($assignedUserId !== null && isset($usersObjectsById[$assignedUserId])) {
+
+                                    // Récupère l'objet User du collaborateur.
+                                    $assignedUser = $usersObjectsById[$assignedUserId];
+
+                                    // Sécurise les données avant leur insertion dans le HTML.
+                                    $safeName = htmlspecialchars(
+                                        $assignedUser->getName(),
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+
+                                    $safeTitle = htmlspecialchars(
+                                        $title,
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+
+                                    // Récupère les traductions selon la langue sélectionnée.
+                                    $emailTranslations = $translations['email_notifications'];
+
+                                    // Prépare le contenu de l'e-mail.
+                                    $subject = $emailTranslations['task_subject'];
+
+                                    $greeting = sprintf(
+                                        $emailTranslations['task_greeting'],
+                                        $safeName
+                                    );
+
+                                    $body = '
+            <h2>' . $greeting . '</h2>
+            <p>' . $emailTranslations['task_assigned'] . '</p>
+            <p><strong>' . $emailTranslations['task_label'] . '</strong> ' . $safeTitle . '</p>
+            <p>' . $emailTranslations['task_footer'] . '</p>
+        ';
+
+                                    // Envoie l'e-mail au collaborateur.
+                                    $emailSent = $mailManager->sendEmail(
+                                        $assignedUser->getEmailAddress(),
+                                        $assignedUser->getName(),
+                                        $subject,
+                                        $body
+                                    );
+
+                                    // Enregistre une erreur si l'e-mail n'a pas pu être envoyé.
+                                    if (!$emailSent) {
+                                        error_log('Impossible d’envoyer l’e-mail de notification.');
+                                    }
+                                }
+
+                                // Redirige vers la liste des tâches.
                                 header('Location: task.php?mode=list&created=1');
                                 exit;
                             } else {
                                 $error = $translations['task_content']['creation_error'];
                             }
+
+
                         } else {
+                            // Mémorise l'ancien collaborateur avant la modification.
+                            $oldAssignedUserId = $task->getIdUser();
+
                             $updatedTask = new Task(
                                 $task->getId(),
                                 $title,
@@ -222,6 +289,65 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             );
 
                             if ($taskManager->updateTask($updatedTask)) {
+
+                                // Vérifie si le collaborateur assigné a changé.
+                                if (
+                                    $assignedUserId !== null
+                                    && $assignedUserId !== $oldAssignedUserId
+                                    && isset($usersObjectsById[$assignedUserId])
+                                ) {
+                                    // Récupère le nouveau collaborateur.
+                                    $assignedUser = $usersObjectsById[$assignedUserId];
+
+                                    // Sécurise les données insérées dans le HTML.
+                                    $safeName = htmlspecialchars(
+                                        $assignedUser->getName(),
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+
+                                    $safeTitle = htmlspecialchars(
+                                        $title,
+                                        ENT_QUOTES,
+                                        'UTF-8'
+                                    );
+
+                                    // Récupère les traductions.
+                                    $emailTranslations = $translations['email_notifications'];
+
+                                    $subject = $emailTranslations['task_subject'];
+
+                                    $greeting = sprintf(
+                                        $emailTranslations['task_greeting'],
+                                        $safeName
+                                    );
+
+                                    $body = '
+                <h2>' . $greeting . '</h2>
+                <p>' . $emailTranslations['task_assigned'] . '</p>
+                <p><strong>' . $emailTranslations['task_label'] . '</strong> ' . $safeTitle . '</p>
+                <p>' . $emailTranslations['task_footer'] . '</p>
+            ';
+
+                                    // Envoie l'e-mail au nouveau collaborateur.
+                                    $emailSent = $mailManager->sendEmail(
+                                        $assignedUser->getEmailAddress(),
+                                        $assignedUser->getName(),
+                                        $subject,
+                                        $body
+                                    );
+
+                                    if (!$emailSent) {
+                                        error_log('Impossible d’envoyer l’e-mail de réattribution.');
+                                    }
+                                }
+
+                                //================================================================
+                                //=====================================
+                                //================================================================
+
+
+                                // Redirige après la modification.
                                 header('Location: task.php?mode=view&id=' . (int) $task->getId() . '&updated=1');
                                 exit;
                             } else {

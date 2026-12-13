@@ -16,3 +16,4 @@ Thumbs.db
 # Fichiers contenant des informations sensibles
 /config/database.ini
 /.env
+/config/mail.ini
