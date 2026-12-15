@@ -1,4 +1,8 @@
 <?php
+namespace Interfaces;
+
+use Models\Project;
+
 interface ProjectManagerInterface {
     public function getProjects(): array;
     public function getProjectById(int $id): ?Project;

@@ -1,4 +1,11 @@
 <?php
+namespace Managers;
+
+use PDO;
+use Models\User;
+use Core\Database;
+use Interfaces\UserManagerInterface;
+
 //Classe pour gérer les utilisateurs.
 class UserManager implements UserManagerInterface {
     private PDO $pdo;

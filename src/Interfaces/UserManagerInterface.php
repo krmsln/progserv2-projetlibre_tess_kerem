@@ -1,4 +1,8 @@
 <?php
+namespace Interfaces;
+
+use Models\User;
+
 interface UserManagerInterface {
     public function getUsers(): array;
     public function getUserById(int $id): ?User;

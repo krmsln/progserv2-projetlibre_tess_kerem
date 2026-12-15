@@ -1,4 +1,12 @@
 <?php
+namespace Managers;
+
+use PDO;
+use Models\Project;
+use Core\Database;
+use Interfaces\ProjectManagerInterface;
+
+
 // Classe qui gère les projets.
 class ProjectManager implements ProjectManagerInterface {
     private PDO $pdo;

@@ -1,4 +1,12 @@
 <?php
+use Core\Database;
+use Core\SessionManager;
+use Managers\DashboardManager;
+use Managers\ProjectManager;
+use Managers\TaskManager;
+use Managers\UserManager;
+use Models\Project;
+
 require_once __DIR__ . '/../src/autoload.php';
 // Pour gérer la langue et le cookie.
 require_once __DIR__ . '/../src/i18n/init.php';

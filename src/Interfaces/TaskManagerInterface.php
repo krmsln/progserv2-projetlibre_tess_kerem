@@ -1,4 +1,8 @@
 <?php
+namespace Interfaces;
+
+use Models\Task;
+
 interface TaskManagerInterface {
     public function getTasks(): array;
     public function getTaskById(int $id): ?Task;

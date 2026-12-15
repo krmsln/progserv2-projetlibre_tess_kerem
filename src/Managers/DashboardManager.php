@@ -1,4 +1,10 @@
 <?php
+namespace Managers;
+
+use PDO;
+use Core\Database;
+use Interfaces\DashboardManagerInterface;
+
 // Classe qui gère les données du tableau de bord
 class DashboardManager implements DashboardManagerInterface {
     private PDO $pdo;
