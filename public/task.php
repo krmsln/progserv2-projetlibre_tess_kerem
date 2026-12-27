@@ -1,5 +1,4 @@
 <?php
-
 use Core\Database;
 use Core\SessionManager;
 use Managers\ProjectManager;
@@ -208,9 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 (int) $idStatusType,
                                 (int) $idPriorityLevel
                             );
-                            //===========================================================================
-                            //IA --> a relire
-                            //===========================================================================
+
                             if ($taskManager->addTask($newTask)) {
 
                                 // Envoie un e-mail uniquement si un collaborateur est assigné.
@@ -220,17 +217,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     $assignedUser = $usersObjectsById[$assignedUserId];
 
                                     // Sécurise les données avant leur insertion dans le HTML.
-                                    $safeName = htmlspecialchars(
-                                        $assignedUser->getName(),
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    );
+                                    $safeName = htmlspecialchars($assignedUser->getName(), ENT_QUOTES, 'UTF-8');
 
-                                    $safeTitle = htmlspecialchars(
-                                        $title,
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    );
+                                    $safeTitle = htmlspecialchars($title, ENT_QUOTES,'UTF-8');
 
                                     // Récupère les traductions selon la langue sélectionnée.
                                     $emailTranslations = $translations['email_notifications'];
@@ -243,12 +232,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         $safeName
                                     );
 
-                                    $body = '
-            <h2>' . $greeting . '</h2>
-            <p>' . $emailTranslations['task_assigned'] . '</p>
-            <p><strong>' . $emailTranslations['task_label'] . '</strong> ' . $safeTitle . '</p>
-            <p>' . $emailTranslations['task_footer'] . '</p>
-        ';
+                                    $body = '<h2>' . $greeting . '</h2>
+                                    <p>' . $emailTranslations['task_assigned'] . '</p>
+                                    <p><strong>' . $emailTranslations['task_label'] . '</strong> ' . $safeTitle . '</p>
+                                    <p>' . $emailTranslations['task_footer'] . '</p>';
 
                                     // Envoie l'e-mail au collaborateur.
                                     $emailSent = $mailManager->sendEmail(
@@ -270,8 +257,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             } else {
                                 $error = $translations['task_content']['creation_error'];
                             }
-
-
                         } else {
                             // Mémorise l'ancien collaborateur avant la modification.
                             $oldAssignedUserId = $task->getIdUser();
@@ -300,17 +285,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     $assignedUser = $usersObjectsById[$assignedUserId];
 
                                     // Sécurise les données insérées dans le HTML.
-                                    $safeName = htmlspecialchars(
-                                        $assignedUser->getName(),
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    );
+                                    $safeName = htmlspecialchars($assignedUser->getName(), ENT_QUOTES, 'UTF-8');
 
-                                    $safeTitle = htmlspecialchars(
-                                        $title,
-                                        ENT_QUOTES,
-                                        'UTF-8'
-                                    );
+                                    $safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
 
                                     // Récupère les traductions.
                                     $emailTranslations = $translations['email_notifications'];
@@ -322,12 +299,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         $safeName
                                     );
 
-                                    $body = '
-                <h2>' . $greeting . '</h2>
-                <p>' . $emailTranslations['task_assigned'] . '</p>
-                <p><strong>' . $emailTranslations['task_label'] . '</strong> ' . $safeTitle . '</p>
-                <p>' . $emailTranslations['task_footer'] . '</p>
-            ';
+                                    $body = '<h2>' . $greeting . '</h2>
+                                    <p>' . $emailTranslations['task_assigned'] . '</p>
+                                    <p><strong>' . $emailTranslations['task_label'] . '</strong> ' . $safeTitle . '</p>
+                                    <p>' . $emailTranslations['task_footer'] . '</p>';
 
                                     // Envoie l'e-mail au nouveau collaborateur.
                                     $emailSent = $mailManager->sendEmail(
@@ -341,12 +316,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                         error_log('Impossible d’envoyer l’e-mail de réattribution.');
                                     }
                                 }
-
-                                //================================================================
-                                //=====================================
-                                //================================================================
-
-
                                 // Redirige après la modification.
                                 header('Location: task.php?mode=view&id=' . (int) $task->getId() . '&updated=1');
                                 exit;
