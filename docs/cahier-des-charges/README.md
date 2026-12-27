@@ -276,6 +276,8 @@ Aucun e-mail n'est envoyé tant qu'une tâche n'est pas assignée à un collabor
 
 Les e-mails sont envoyés directement depuis l'application.
 
+Ajout du 16.12.26 : Les e-mails sont envoyés en français ou en anglais selon la langue de l'application choisie par le manager qui attribue la tâche.
+
 ---
 
 # 9. Pages de l'application

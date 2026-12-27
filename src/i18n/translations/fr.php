@@ -239,5 +239,13 @@ return [
         'delete_error' => 'Erreur lors de la suppression de la tâche.',
     ],
 
+    'email_notifications' => [
+        'task_subject' => 'Nouvelle tâche assignée - TeamBoard',
+        'task_greeting' => 'Bonjour %s !',
+        'task_assigned' => 'Une nouvelle tâche vient de vous être assignée.',
+        'task_label' => 'Tâche :',
+        'task_footer' => 'Connectez-vous à TeamBoard pour consulter les détails.',
+    ],
+
 
 ];

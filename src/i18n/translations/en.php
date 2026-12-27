@@ -237,4 +237,14 @@ return [
         'update_error' => 'An error occurred while updating the task.',
         'delete_error' => 'An error occurred while deleting the task.',
     ],
+
+    'email_notifications' => [
+        'task_subject' => 'New task assigned - TeamBoard',
+        //Le %s dans task_greeting est un emplacement réservé au nom du collaborateur. Nous utiliserons sprintf() pour le remplacer.
+        
+        'task_greeting' => 'Hello %s!',
+        'task_assigned' => 'A new task has just been assigned to you.',
+        'task_label' => 'Task:',
+        'task_footer' => 'Log in to TeamBoard to view the details.',
+    ],
 ];
